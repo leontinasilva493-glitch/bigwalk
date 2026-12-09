@@ -30,10 +30,10 @@ test('updates content module preserves official version history while standalone
   ]);
 
   assert.ok(updates, 'updates content module should exist');
-  assert.equal(updates.currentVersion.version, '1.5.0');
-  assert.equal(updates.currentVersion.checkedAt, '2026-08-26');
+  assert.equal(updates.currentVersion.version, '1.6.0');
+  assert.equal(updates.currentVersion.checkedAt, '2026-12-09');
   assert.match(updates.currentVersion.officialUrl, /bigwalk\.game\/history/);
-  assert.deepEqual(updates.updates.map((entry) => entry.version), ['1.5.0', '1.4.10', '1.4.9', '1.4.8', '1.4.7']);
+  assert.deepEqual(updates.updates.map((entry) => entry.version), ['1.6.0', '1.5.1', '1.5.0', '1.4.10', '1.4.9', '1.4.8', '1.4.7']);
   assert.equal(page, '');
 });
 test('Black Tower and colored pegboard are separate publishable guide records', () => {
@@ -47,7 +47,7 @@ test('Black Tower and colored pegboard are separate publishable guide records', 
     assert.equal(guide.verificationStatus, 'source_checked');
     assert.equal(guide.status, 'published');
     assert.equal(guide.indexable, true);
-    assert.equal(guide.gameVersion, '1.4.10');
+    assert.equal(guide.gameVersion, '1.6.0');
     assert.ok(guide.sources.length >= 3);
     assert.ok(guide.solutionSteps.length >= 5);
     assert.ok(guide.commonFailures.length >= 4);
@@ -74,7 +74,7 @@ test('purple rewards and White Key have one clear completion route', () => {
   assert.equal(ending.verificationStatus, 'source_checked');
   assert.equal(ending.status, 'published');
   assert.equal(ending.indexable, true);
-  assert.equal(ending.gameVersion, '1.5.0');
+  assert.equal(ending.gameVersion, '1.6.0');
   assert.equal(ending.sourceCheckedAt, '2026-08-28');
   assert.match(ending.directAnswer, /8 red/i);
   assert.match(ending.directAnswer, /7 purple/i);

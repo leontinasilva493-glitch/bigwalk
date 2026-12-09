@@ -179,6 +179,38 @@ export function AnswerFirstPuzzleGuide({ guide }: { guide: Guide }) {
         </figure>
       </section>
 
+      {'pegLocationsRows' in mvp && Array.isArray(mvp.pegLocationsRows) ? (
+        <section id="peg-locations" className="route-overview" aria-labelledby="peg-locations-heading">
+          <p className="hint-block__kicker">ISLAND LANDMARK CHEAT SHEET</p>
+          <h2 id="peg-locations-heading">{mvp.pegLocationsHeading}</h2>
+          <p>{mvp.pegLocationsIntro}</p>
+          <div className="route-recovery__table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Peg / Clue Type</th>
+                  <th>What You See</th>
+                  <th>Where to Search on the Island</th>
+                </tr>
+              </thead>
+              <tbody>
+                {mvp.pegLocationsRows.map((row) => (
+                  <tr key={row.pegType}>
+                    <th scope="row">{row.pegType}</th>
+                    <td>{row.visualCue}</td>
+                    <td>{row.islandLocation}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {'patchRecoveryNote' in mvp && mvp.patchRecoveryNote ? (
+            <p className="answer-first-quick__warning">{mvp.patchRecoveryNote}</p>
+          ) : null}
+          <p><Link href="/map">Open the Interactive Island Map to mark visited peg landmarks →</Link></p>
+        </section>
+      ) : null}
+
       <section id="missing-peg" className="missing-peg-finder" aria-labelledby="missing-peg-heading">
         <p className="hint-block__kicker">DIAGNOSE THE EMPTY SLOT</p>
         <h2 id="missing-peg-heading">Which peg are you missing?</h2>
@@ -698,6 +730,27 @@ export function RelatedGuides({ guide }: { guide: Guide }) {
         {previous ? <Link href={`/${previous.slug}`}><span>Previous</span><strong>{previous.h1}</strong></Link> : null}
         {next ? <Link href={`/${next.slug}`}><span>Next</span><strong>{next.h1}</strong></Link> : null}
         <Link href={directory.href}><span>Browse all</span><strong>{directory.title}</strong></Link>
+      </div>
+    </section>
+  );
+}
+
+export function GuideFaqSection({ guide }: { guide: Guide }) {
+  if (!('faqs' in guide) || !Array.isArray(guide.faqs) || guide.faqs.length === 0) return null;
+
+  const faqHeadingId = `faq-${guide.slug.replaceAll('/', '-')}`;
+
+  return (
+    <section className="route-overview" aria-labelledby={faqHeadingId}>
+      <p className="hint-block__kicker">FREQUENTLY ASKED QUESTIONS</p>
+      <h2 id={faqHeadingId}>Common {guide.area} questions</h2>
+      <div className="route-recovery__mobile-list" style={{ display: 'grid', gap: '0.75rem' }}>
+        {guide.faqs.map((faq) => (
+          <article className="route-recovery__mobile-card" key={faq.question}>
+            <h3>{faq.question}</h3>
+            <p>{faq.answer}</p>
+          </article>
+        ))}
       </div>
     </section>
   );

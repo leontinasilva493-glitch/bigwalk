@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { Breadcrumbs, CompletionChecklist, GuideLocatorImage, GuideSources, GuideToc, HintBlock, NextStepRecommendations, RelatedGuides, RouteOverview, VerificationPanel, VideoEvidence, VideoJumpLink } from '../../../components/guides';
+import { Breadcrumbs, CompletionChecklist, GuideFaqSection, GuideLocatorImage, GuideSources, GuideToc, HintBlock, NextStepRecommendations, RelatedGuides, RouteOverview, VerificationPanel, VideoEvidence, VideoJumpLink } from '../../../components/guides';
 import { JsonLd } from '../../../components/json-ld';
 import { SiteFooter, SiteHeader } from '../../../components/site';
 import { guideBySlug, guides, site } from '../../../lib/content.mjs';
@@ -62,10 +62,23 @@ export default async function WalkthroughGuidePage({ params }: PageProps) {
     ],
   };
 
+  const faqJsonLd = 'faqs' in guide && Array.isArray(guide.faqs) && guide.faqs.length > 0
+    ? {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        mainEntity: guide.faqs.map((faq) => ({
+          '@type': 'Question',
+          name: faq.question,
+          acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+        })),
+      }
+    : null;
+
   return (
     <>
       <JsonLd data={articleJsonLd} />
       <JsonLd data={breadcrumbJsonLd} />
+      {faqJsonLd ? <JsonLd data={faqJsonLd} /> : null}
       <SiteHeader active="walkthrough" />
       <main className="guide-page">
         <Breadcrumbs guide={guide} />
@@ -86,6 +99,7 @@ export default async function WalkthroughGuidePage({ params }: PageProps) {
           <NextStepRecommendations guide={guide} />
           <VideoEvidence guide={guide} />
           <VerificationPanel guide={guide} showVideo={false} />
+          <GuideFaqSection guide={guide} />
           <RelatedGuides guide={guide} />
           <GuideSources guide={guide} />
         </article>

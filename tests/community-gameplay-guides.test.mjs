@@ -18,7 +18,7 @@ test('batch one publishes distinct Four-Piece and Heavy Ball task pages', () => 
     assert.equal(guide.verificationStatus, 'source_checked');
     assert.equal(guide.status, 'published');
     assert.equal(guide.indexable, true);
-    assert.equal(guide.gameVersion, '1.4.10');
+    assert.equal(guide.gameVersion, '1.6.0');
     assert.ok(guide.sources.length >= 3);
     assert.ok(guide.solutionSteps.length >= 5);
     assert.ok(guide.commonFailures.length >= 3);

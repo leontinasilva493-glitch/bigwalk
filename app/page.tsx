@@ -92,46 +92,72 @@ const categories = [
 
 const quickAnswers = [
   {
-    label: 'Crossplay',
+    label: 'Music Chair & Amphitheater',
+    question: 'How do you solve the Music Chair, Amphitheater & Interrogation puzzles?',
+    answer: 'For 6-microphone Sound Check (interrogation room), identify each loudest directional stand once; at the Amphitheater chair, tune your handheld radio to the headset song and hold the front button.',
+    href: '/puzzles/green-chair-headphones',
+  },
+  {
+    label: 'Black Tower Vision & Orb',
+    question: 'What is the Big Walk Vision at the Black Tower and Black Orb?',
+    answer: 'The one-player freeze and eye-change at Black Tower is an intentional vision clue, not a crash. Finish six rewards for the Black Key, open the western Wall, then enter the giant Black Sphere.',
+    href: '/walkthrough/black-tower',
+  },
+  {
+    label: 'Silver / White Key',
+    question: 'Where does the Silver Key go in Big Walk?',
+    answer: 'After filling all 15 slots (8 red + 7 purple) in the green completion building, carry the Silver / White Key to the split black sphere near spawn for Big Game.',
+    href: '/walkthrough/true-ending',
+  },
+  {
+    label: 'Crossplay & v1.6.0 Codes',
     question: 'Can I play with friends on other platforms?',
-    answer: 'Yes. PS5, PC/Mac, and Switch 2 can play together with a Join Code.',
+    answer: 'Yes. PS5, Steam PC, Mac App Store (2026 Mac Game of the Year), and Switch 2 crossplay together using v1.6.0 alphanumeric Join Codes.',
     href: '/multiplayer',
   },
   {
     label: 'Trophies',
     question: 'How many trophies are in Big Walk?',
-    answer: '13 total on PS5: 1 Platinum, 10 Gold, and 2 Silver. Steam tracks the 12 non-Platinum objectives.',
+    answer: '13 total on PS5: 1 Platinum, 10 Gold, and 2 Silver. Steam tracks the 12 non-Platinum objectives on the same host save.',
     href: '/achievements',
   },
   {
     label: 'Platforms',
     question: 'Is Big Walk on Xbox or Switch?',
-    answer: 'It is on PS5, PC, Mac, and Switch 2. It is not listed for Xbox or the original Switch.',
+    answer: 'It is on PS5, PC, Mac, and Nintendo Switch 2. It is not available on Xbox or the original Switch.',
     href: '/multiplayer',
   },
   {
-    label: 'Music Chair',
-    question: 'How do you solve the Music Chair & Headphones puzzle?',
-    answer: 'For Sound Check, match the 6 headset microphones; at the Amphitheater chair, tune the handheld radio to the headset track.',
-    href: '/puzzles/green-chair-headphones',
-  },
-  {
     label: 'Interactive map',
-    question: 'Where is the tower, puzzle, or item we missed?',
-    answer: 'Search and filter the spoiler-controlled field map, then keep a local completion checklist.',
+    question: 'Where is the tower, peg landmark, or item we missed?',
+    answer: 'Search and filter the spoiler-controlled island map (updated for v1.6.0 landmark colors), then track completion locally.',
     href: '/map',
   },
   {
-    label: 'Silver / White Key',
-    question: 'Where does the Silver Key go in Big Walk?',
-    answer: 'After filling all 15 slots in the green completion building, carry the Silver / White Key to the split black sphere near spawn.',
-    href: '/walkthrough/true-ending',
+    label: '36 Pegs / Aqueduct',
+    question: 'How many pegs are in the Colored Pegboard (Aqueduct) puzzle?',
+    answer: 'Collect 36 pegs (9 red, 9 yellow, 9 green, 9 blue) across high beams, outer aqueduct walls, rocks, and bushes before rearranging.',
+    href: '/puzzles/colored-pegboard',
   },
 ];
+
+const homepageFaqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: quickAnswers.map((item) => ({
+    '@type': 'Question',
+    name: item.question,
+    acceptedAnswer: {
+      '@type': 'Answer',
+      text: item.answer,
+    },
+  })),
+};
 export default function HomePage() {
   return (
     <>
       <JsonLd data={websiteJsonLd} />
+      <JsonLd data={homepageFaqJsonLd} />
       <SiteHeader />
       <main>
         <section className="home-hero" aria-labelledby="home-title">

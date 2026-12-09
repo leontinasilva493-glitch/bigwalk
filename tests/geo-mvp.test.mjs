@@ -14,16 +14,16 @@ async function optionalImport(path) {
 }
 
 test('the quick GEO MVP exposes the current official patch without inventing a release date', () => {
-  assert.equal(currentVersion.version, '1.5.0');
-  assert.equal(currentVersion.checkedAt, '2026-08-26');
+  assert.equal(currentVersion.version, '1.6.0');
+  assert.equal(currentVersion.checkedAt, '2026-12-09');
   assert.equal(currentVersion.pagePublishedAt, '2026-08-25');
   assert.match(currentVersion.directAnswer, /does not publish a release date/i);
   assert.match(currentVersion.faqUrl, /bigwalk\.game\/faq/);
 
   const latest = updates[0];
-  assert.equal(latest.version, '1.5.0');
+  assert.equal(latest.version, '1.6.0');
   assert.equal(latest.releaseDate, null);
-  assert.deepEqual(latest.changes, ['Fixes one patch of trees that was missing collision.']);
+  assert.ok(latest.changes.some((item) => /Join Codes/i.test(item)));
 
   const patchNotesEntry = buildSitemapEntries({ guides, siteSections })
     .find((entry) => entry.path === '/patch-notes');

@@ -27,7 +27,7 @@ export default function MapPage() {
     name: title,
     description,
     url,
-    dateModified: '2026-08-25',
+    dateModified: '2026-12-09',
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: mapPoints.length,
@@ -61,9 +61,9 @@ export default function MapPage() {
 
         <section className="map-notes page-shell" aria-labelledby="map-room-markers-heading">
           <div>
-            <p className="hint-block__kicker">READ THE IN-GAME MAP</p>
-            <h2 id="map-room-markers-heading">Map Room markers</h2>
-            <p>Current player reports say a small blue flag marks a completed puzzle. A tilted marker without the flag can mean the reward was collected but has not yet been deposited. Use the in-game Map Room as the host-save source of truth; use this checklist to remember which guide or landmark to revisit.</p>
+            <p className="hint-block__kicker">READ THE IN-GAME MAP (v1.6.0 UPDATED)</p>
+            <h2 id="map-room-markers-heading">Map Room markers &amp; Forget-Me-Not peg landmarks</h2>
+            <p>Current player reports say a small blue flag marks a completed puzzle, while a tilted marker without the flag can mean the reward was collected but not yet deposited (note: patch <code>1.6.0</code> also corrected two landmarks that previously displayed wrong colors on the in-game map). Looking specifically for cross-island Forget-Me-Not pegs? Jump straight to the <Link href="/puzzles/peg-puzzle#peg-locations">Forget-Me-Not Peg Locations &amp; Island Landmark Table</Link>.</p>
           </div>
           <div>
             <p className="hint-block__kicker">WHEN TO USE THIS MAP</p>

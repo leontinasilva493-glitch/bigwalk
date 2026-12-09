@@ -13,12 +13,14 @@ export type ClueFinderItem = {
 };
 
 const quickChips = [
-  { label: 'Forget-Me-Not', query: 'forget me not' },
-  { label: '4166 / 1466', query: '4166' },
-  { label: 'Music Chair', query: 'music chair' },
+  { label: 'Forget-Me-Not Locations', query: 'forget me not' },
+  { label: 'Music Chair / Amphitheater', query: 'music chair' },
   { label: 'Silver / White Key', query: 'silver key' },
+  { label: 'Black Tower Vision', query: 'vision' },
+  { label: '36 Pegs / Aqueduct', query: 'aqueduct' },
+  { label: 'Bowling / Heavy Ball', query: 'bowling ball' },
+  { label: '4166 / 1466', query: '4166' },
   { label: 'Station 6', query: 'station 6' },
-  { label: 'Bowling Ball', query: 'bowling ball' },
 ];
 
 export function ClueFinder({ items }: { items: ClueFinderItem[] }) {
@@ -41,7 +43,7 @@ export function ClueFinder({ items }: { items: ClueFinderItem[] }) {
           type="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Try: forget me not, 4166 / 1466, music chair, silver key, amphitheater, station 6..."
+          placeholder="Try: forget me not, music chair, amphitheater, vision, silver key, aqueduct, 4166..."
           autoComplete="off"
         />
         {query ? (

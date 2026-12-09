@@ -5,7 +5,7 @@ import { PrimarySources } from '../../components/primary-sources';
 import { SiteFooter, SiteHeader } from '../../components/site';
 import { site } from '../../lib/content.mjs';
 
-const lastChecked = '2026-08-11';
+const lastChecked = '2026-12-09';
 
 const title = 'Big Walk Crossplay, Couch Co-op & Platforms Explained';
 const description =
@@ -21,16 +21,32 @@ export const metadata: Metadata = {
 };
 
 const platforms = [
-  { platform: 'Windows PC', available: 'Yes', notes: `Steam version; crossplay supported. Last checked: ${lastChecked}.` },
-  { platform: 'Mac', available: 'Yes', notes: `Steam and Mac App Store versions listed by the official FAQ. Last checked: ${lastChecked}.` },
-  { platform: 'PlayStation 5', available: 'Yes', notes: `PS5 version; online play uses the supported platform service. Last checked: ${lastChecked}.` },
-  { platform: 'Nintendo Switch 2', available: 'Yes', notes: `Switch 2 version; original Switch is not listed. Last checked: ${lastChecked}.` },
+  { platform: 'Windows PC', available: 'Yes', notes: `Steam version; full crossplay + v1.6.0 Echo Cancellation. Last checked: ${lastChecked}.` },
+  { platform: 'Mac', available: 'Yes', notes: `Steam & Mac App Store (Apple 2026 Mac Game of the Year); full crossplay + v1.6.0 Echo Cancellation. Last checked: ${lastChecked}.` },
+  { platform: 'PlayStation 5', available: 'Yes', notes: `PS5 version (launched on PS Plus Essential); online crossplay supported. Last checked: ${lastChecked}.` },
+  { platform: 'Nintendo Switch 2', available: 'Yes', notes: `Switch 2 version; cross-platform play supported (original Switch is not supported). Last checked: ${lastChecked}.` },
   { platform: 'Original Switch', available: 'No', notes: `House House lists Nintendo Switch 2 only. Last checked: ${lastChecked}.` },
   { platform: 'Xbox', available: 'No', notes: `House House says no other platforms are planned. Last checked: ${lastChecked}.` },
 ];
 
+const multiplayerFaqs = [
+  {
+    question: 'Is Big Walk crossplay across PS5, PC, Mac, and Nintendo Switch 2?',
+    answer: 'Yes. Big Walk supports full online cross-platform play across Windows PC (Steam), Mac (Steam and Mac App Store), PlayStation 5, and Nintendo Switch 2. Make sure every player updates to v1.6.0 so the first two version numbers match, then share the session’s alphanumeric Join Code.',
+  },
+  {
+    question: 'Can Big Walk be played split-screen or local couch co-op?',
+    answer: 'No. Big Walk has no split-screen or shared-screen couch co-op mode because its puzzles rely on separate viewpoints and distance-based proximity voice chat. Players in the same home need separate devices in separate rooms (enable Echo Cancellation on Windows/Mac in v1.6.0 if voices bleed).',
+  },
+  {
+    question: 'Why is my Big Walk Join Code using letters and numbers now?',
+    answer: 'Official patch 1.6.0 updated Join Codes to an alphanumeric format (both letters and numbers) and improved networking error prompts. If a friend cannot join, verify that everyone is on version 1.6.x and entering the Session Password.',
+  },
+];
+
 const sources = [
   { title: 'Big Walk FAQ', publisher: 'House House', url: 'https://bigwalk.game/faq/' },
+  { title: 'Big Walk Version History (v1.6.0)', publisher: 'House House', url: 'https://bigwalk.game/history/' },
   { title: 'Does Big Walk have crossplay?', publisher: 'GamesRadar+', url: 'https://www.gamesradar.com/games/co-op/big-walk-crossplay-matchmaking/' },
   { title: 'Big Walk Platforms and Crossplay Explained', publisher: 'G2A News', url: 'https://www.g2a.com/news/features/big-walk-platforms-and-crossplay-explained/' },
   { title: 'Is Big Walk cross-play?', publisher: 'RadioTimes', url: 'https://www.radiotimes.com/technology/gaming/is-big-walk-cross-play-explained/' },
@@ -56,10 +72,21 @@ export default function MultiplayerPage() {
     ],
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: multiplayerFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
+
   return (
     <>
       <JsonLd data={article} />
       <JsonLd data={breadcrumb} />
+      <JsonLd data={faqJsonLd} />
       <SiteHeader active="multiplayer" />
       <main className="guide-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -93,25 +120,26 @@ export default function MultiplayerPage() {
           </section>
 
           <section className="guide-section" aria-labelledby="crossplay">
-            <h2 id="crossplay">Does Big Walk Support Crossplay?</h2>
+            <h2 id="crossplay">Does Big Walk Support Crossplay on PS5, PC, Mac &amp; Switch 2?</h2>
             <p>
-              Yes. The official FAQ says players on different systems can play together, and current third-party
-              coverage agrees that PC/Mac, PS5, and Nintendo Switch 2 can join the same online session.
+              Yes. The official FAQ confirms cross-platform play across Windows PC (Steam), Mac (Steam and Mac App Store,
+              winner of Apple&apos;s 2026 Mac Game of the Year), PlayStation 5, and Nintendo Switch 2 in the same online session.
             </p>
             <ul className="check-list">
-              <li>PS5 to PC/Mac: supported.</li>
-              <li>PS5 to Switch 2: supported.</li>
-              <li>PC/Mac to Switch 2: supported.</li>
-              <li>Cross-platform joins use a Join Code when a platform friends list is not enough.</li>
+              <li>PS5 to PC &amp; Mac (Steam / Mac App Store): supported.</li>
+              <li>PS5 to Nintendo Switch 2: supported.</li>
+              <li>PC &amp; Mac to Nintendo Switch 2: supported.</li>
+              <li><strong>v1.6.0 Join Codes:</strong> Cross-platform invites now use an alphanumeric Join Code (letters + numbers) plus a Session Password, and every player&apos;s first two version numbers must match (<code>1.6.x</code>).</li>
             </ul>
           </section>
 
           <section className="guide-section" aria-labelledby="couch-coop">
-            <h2 id="couch-coop">Does Big Walk Have Couch Co-op or Split-Screen?</h2>
+            <h2 id="couch-coop">Can Big Walk Be Played Split-Screen or Local Couch Co-op?</h2>
             <p>
-              No shared-screen or split-screen mode is listed. Big Walk is built around separate devices and in-game
-              communication. The same-house workaround is separate devices in separate rooms, because same-room voices
-              can bypass the game&apos;s voice-chat design.
+              No shared-screen, split-screen, or single-device local couch co-op mode exists. Big Walk is built around
+              separate screens and in-game proximity voice communication. If two players live in the same home, play on
+              separate devices in separate rooms — and enable the <strong>Echo Cancellation</strong> setting added for
+              Windows and Mac in patch <code>1.6.0</code> if room audio bleeds into microphones.
             </p>
           </section>
 
@@ -142,12 +170,24 @@ export default function MultiplayerPage() {
           </section>
 
           <section className="guide-section" aria-labelledby="hosting">
-            <h2 id="hosting">Hosting &amp; Saves</h2>
+            <h2 id="hosting">Hosting &amp; Saves (v1.6.0 Backup Protection)</h2>
             <p>
-              The host keeps the save and progress. When the group continues, that same host must start the saved world
-              again and share the new session Join Code; official sources do not support transferring a host save to
-              another player.
+              The host keeps the save and world progress. When the group continues, that same host must launch the saved
+              world again and share the new alphanumeric Join Code; official sources do not support transferring a host
+              save to another player, though patch <code>1.6.0</code> automatically falls back to backup saves on Windows
+              and Mac in more corrupted-file cases.
             </p>
+          </section>
+
+          <section className="route-overview" aria-labelledby="multiplayer-faq">
+            <p className="hint-block__kicker">FREQUENTLY ASKED QUESTIONS</p>
+            <h2 id="multiplayer-faq">Crossplay, split-screen &amp; v1.6.0 Join Code FAQ</h2>
+            {multiplayerFaqs.map((faq) => (
+              <div key={faq.question} style={{ marginBottom: '1rem' }}>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
+            ))}
           </section>
 
           <section className="related-guides" aria-labelledby="multiplayer-related">

@@ -96,10 +96,24 @@ export default function PuzzlesPage() {
           </div>
         </section>
 
+        <section id="directory-by-tower" className="directory-groups page-shell">
+          <SectionHeading kicker="DIRECTORY BY TOWER" title="Browse by landmark" />
+          {Object.entries(guidesByTower).map(([tower, towerGuides]) => (
+            <div className="directory-group" key={tower}>
+              <h2>{tower}</h2>
+              <div className="puzzle-list">
+                {towerGuides.map((guide) => (
+                  <PuzzleCard guide={guide} key={guide.slug} />
+                ))}
+              </div>
+            </div>
+          ))}
+        </section>
+
         <section className="discovery-section discovery-section--tint" aria-labelledby="help-level-heading">
           <div className="page-shell">
             <SectionHeading kicker="SPOILER DEPTH" title="Choose how much help to reveal" />
-            <p className="section-intro" id="help-level-heading">Start with the smallest useful answer. Every detailed guide keeps the direct answer and recovery path above a separate full-solution gate.</p>
+            <p className="section-intro" id="help-level-heading">Start with the smallest useful answer. Every detailed guide keeps the direct answer and recovery path immediately visible so your group can get unstuck fast.</p>
             <div className="evidence-route-grid">
               {puzzleHelpLevels.map((level) => (
                 <article className="evidence-route-card" key={level.label}>
@@ -143,21 +157,7 @@ export default function PuzzlesPage() {
           <div className="route-recovery__mobile-list">
             {mapRoomPuzzleStates.map((row) => <details className="route-recovery__mobile-card" key={row.state}><summary>{row.state}</summary><p>{row.meaning}</p><p><strong>Next step:</strong> {row.nextStep}</p><p><span className="evidence-label">{row.evidence}</span></p></details>)}
           </div>
-          <p>If a solved reward is missing, confirm the original host is running the saved world via the <Link href="/multiplayer#hosting">Multiplayer host &amp; save rules</Link> before replaying the puzzle.</p>
-        </section>
-
-        <section id="directory-by-tower" className="directory-groups page-shell">
-          <SectionHeading kicker="DIRECTORY BY TOWER" title="Browse by landmark" />
-          {Object.entries(guidesByTower).map(([tower, towerGuides]) => (
-            <div className="directory-group" key={tower}>
-              <h2>{tower}</h2>
-              <div className="puzzle-list">
-                {towerGuides.map((guide) => (
-                  <PuzzleCard guide={guide} key={guide.slug} />
-                ))}
-              </div>
-            </div>
-          ))}
+          <p>If a solved reward is missing, confirm the original host is running the saved world on v1.6.0 via the <Link href="/multiplayer#hosting">Multiplayer host &amp; save rules</Link> before replaying the puzzle.</p>
         </section>
 
         <section className="discovery-section discovery-section--tint" aria-labelledby="puzzle-topic-hubs">

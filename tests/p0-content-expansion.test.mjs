@@ -37,7 +37,7 @@ test('puzzle hub lets players choose spoiler depth and separates completion from
 
   const puzzleEntry = sitemap.buildSitemapEntries({ guides: catalogue.guides, siteSections: catalogue.siteSections })
     .find((entry) => entry.path === '/puzzles');
-  assert.equal(puzzleEntry.lastModified, '2026-11-23');
+  assert.equal(puzzleEntry.lastModified, '2026-12-09');
 });
 
 test('true ending guide answers safe continuation and exposes a same-host 100 percent checklist', async () => {
@@ -49,7 +49,7 @@ test('true ending guide answers safe continuation and exposes a same-host 100 pe
   ]);
 
   const guide = catalogue.guideBySlug('walkthrough/true-ending');
-  assert.equal(guide.gameVersion, '1.5.0');
+  assert.equal(guide.gameVersion, '1.6.0');
   assert.equal(guide.sourceCheckedAt, '2026-08-28');
   assert.equal(guide.updated, '2026-08-28');
   assert.match(guide.routeNotice.heading, /keep playing|continue/i);
