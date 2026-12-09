@@ -30,6 +30,11 @@ test('the v1.2 visual system uses self-hosted fonts and original game elements',
   assert.match(guides, /SignalFlareIcon/);
   assert.match(site, /LanternWalker/);
   assert.match(styles, /--sky: #bfd9e2/);
+  assert.match(styles, /--paper-deep: #eae1cd/);
+  assert.match(styles, /--ink: #201d1d/);
+  assert.doesNotMatch(styles, /#fbedea/i);
+  assert.match(styles, /@media \(prefers-color-scheme: dark\)/);
+  assert.match(elements, /export function RedGourdProp/);
   assert.match(styles, /\.walker-stack/);
   assert.match(styles, /\.spoiler-gate/);
   assert.match(styles, /\.site-footer\s*\{[^}]*position:\s*relative/);
