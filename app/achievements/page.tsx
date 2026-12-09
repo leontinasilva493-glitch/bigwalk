@@ -7,7 +7,7 @@ import { SiteFooter, SiteHeader } from '../../components/site';
 import { site } from '../../lib/content.mjs';
 import { currentVersion } from '../../lib/updates-content.mjs';
 
-const lastChecked = '2026-08-29';
+const lastChecked = '2026-12-09';
 
 const title = 'Big Walk Trophy Guide - All 13 Achievements & Trophies';
 const description =
@@ -57,6 +57,17 @@ const trophies = [
   { name: 'Big Game', grade: 'Gold', requirement: 'Completely finish the game.', area: 'Post-game completion route', difficulty: 'Hard', spoiler: 'Full', related: '/walkthrough/true-ending', guidance: 'Unlock the true ending after clearing every required puzzle, collecting the final completion items, and returning to the ending room.' },
 ];
 
+const achievementFaqs = [
+  {
+    question: 'How many trophies and achievements are in Big Walk?',
+    answer: 'PlayStation 5 has 13 trophies (1 Platinum Big Trophy, 10 Gold, and 2 Silver). Steam PC and Mac track the 12 core non-Platinum achievements across the same objectives.',
+  },
+  {
+    question: 'Can a completed challenge reset block the Big Game or Big Trophy Platinum?',
+    answer: 'Saves created prior to patch 1.4.9 could hit a bug where a completed challenge reset itself and blocked 100% completion. Official patch 1.5.1 resolved that progression blocker, and patch 1.6.0 strengthened automatic backup-save fallback on Windows and Mac — always update the original host to v1.6.0 before finishing Phase 4.',
+  },
+];
+
 const sources = [
   { title: 'Big Walk Version History', publisher: 'House House and Panic', url: 'https://bigwalk.game/history/' },
   { title: 'Big Walk on Steam', publisher: 'Valve / House House', url: 'https://store.steampowered.com/app/1478500/Big_Walk/' },
@@ -97,10 +108,21 @@ export default function AchievementsPage() {
     ],
   };
 
+  const faqJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: achievementFaqs.map((faq) => ({
+      '@type': 'Question',
+      name: faq.question,
+      acceptedAnswer: { '@type': 'Answer', text: faq.answer },
+    })),
+  };
+
   return (
     <>
       <JsonLd data={article} />
       <JsonLd data={breadcrumb} />
+      <JsonLd data={faqJsonLd} />
       <SiteHeader active="achievements" />
       <main className="guide-page">
         <nav className="breadcrumbs" aria-label="Breadcrumb">
@@ -167,7 +189,7 @@ export default function AchievementsPage() {
           <section className="trophy-roadmap" aria-labelledby="platinum-roadmap-heading">
             <p className="hint-block__kicker">PLATINUM ROADMAP</p>
             <h2 id="platinum-roadmap-heading">One same-host route to every trophy</h2>
-            <p>Keep the same host save from the opening through both endings. Guests can change, but the official FAQ says the host owns the world progress. There are 13 PS5 trophies and 12 Steam achievements; PlayStation adds the Big Trophy Platinum after the other twelve objectives.</p>
+            <p>Keep the same host save from the opening through both endings. Guests can change, but the official FAQ says the host owns the world progress (update everyone to <code>v1.6.0</code> so you benefit from the <code>1.5.1</code> fix for pre-1.4.9 challenge resets and <code>1.6.0</code> backup-save fallback). There are 13 PS5 trophies and 12 Steam achievements; PlayStation adds the Big Trophy Platinum after the other twelve objectives.</p>
             <div className="roadmap-grid">
               <article><span>Phase 1</span><h3>Opening and equipment</h3><p>Cross the drawbridge, wear a backpack and hip item, and keep the original host save.</p><Link href="/walkthrough/crosswalk">Open the Crosswalk route</Link></article>
               <article><span>Phase 2</span><h3>Four coloured towers</h3><p>Visit the map, ride the chairlift and train, and enter the tunnel after completing their tower routes.</p><Link href="/walkthrough">Compare tower routes</Link></article>
@@ -201,6 +223,17 @@ export default function AchievementsPage() {
                   <div><dt>Spoiler level</dt><dd>{trophy.spoiler}</dd></div>
                 </dl>
               </section>
+            ))}
+          </section>
+
+          <section className="route-overview" aria-labelledby="achievement-faq">
+            <p className="hint-block__kicker">FREQUENTLY ASKED QUESTIONS</p>
+            <h2 id="achievement-faq">Trophy &amp; v1.6.0 completion FAQ</h2>
+            {achievementFaqs.map((faq) => (
+              <div key={faq.question} style={{ marginBottom: '1rem' }}>
+                <h3>{faq.question}</h3>
+                <p>{faq.answer}</p>
+              </div>
             ))}
           </section>
 

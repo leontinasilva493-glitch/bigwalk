@@ -157,7 +157,7 @@ export default function PuzzlesPage() {
           <div className="route-recovery__mobile-list">
             {mapRoomPuzzleStates.map((row) => <details className="route-recovery__mobile-card" key={row.state}><summary>{row.state}</summary><p>{row.meaning}</p><p><strong>Next step:</strong> {row.nextStep}</p><p><span className="evidence-label">{row.evidence}</span></p></details>)}
           </div>
-          <p>If a solved reward is missing, confirm the original host is running the saved world on v1.6.0 via the <Link href="/multiplayer#hosting">Multiplayer host &amp; save rules</Link> before replaying the puzzle.</p>
+          <p>If a solved reward is missing, or if a closed-door red indicator light / challenge-skipping button panel did not respond on an older build, confirm the original host and every player are updated to <code>v1.6.0</code> via the <Link href="/multiplayer#hosting">Multiplayer host &amp; save rules</Link> before replaying the puzzle.</p>
         </section>
 
         <section className="discovery-section discovery-section--tint" aria-labelledby="puzzle-topic-hubs">

@@ -110,10 +110,35 @@ test('emerging GSC query aliases, v1.6.0 official patch facts, and FAQPage JSON-
     assert.match(source, /'@type':\s*'FAQPage'/, `expected FAQPage JSON-LD in ${label}`);
   }
 
-  // Official v1.6.0 multiplayer additions & split-screen H2
+  // Official v1.6.0 multiplayer additions, split-screen H2, Friend's Pass & 2026 awards
   assert.match(multiplayerPage, /Echo Cancellation/i);
   assert.match(multiplayerPage, /Split-Screen or Local Couch Co-op/i);
   assert.match(multiplayerPage, /2026 Mac Game of the Year/i);
+  assert.match(multiplayerPage, /Golden Joystick/i);
+  assert.match(multiplayerPage, /The Game Awards 2026/i);
+  assert.match(multiplayerPage, /No Friend&apos;s Pass exists|Friend’s Pass/i);
+  assert.match(multiplayerPage, /\$19\.99 USD/);
+  assert.match(multiplayerPage, /inpoutx64\.sys/);
+
+  // Every indexable guide record now tracks current gameVersion 1.6.0
+  for (const guide of guides.filter((entry) => entry.indexable)) {
+    assert.equal(guide.gameVersion, '1.6.0', `expected ${guide.slug} gameVersion to be 1.6.0`);
+  }
+
+  // GuideToc links to #peg-locations-heading and #faq-heading; Achievements & Contact & llms.txt are synced
+  const [guidesComponent, achievementsPage, contactPage, llmsRoute] = await Promise.all([
+    sourceFor('components/guides.tsx'),
+    sourceFor('app/achievements/page.tsx'),
+    sourceFor('app/contact/page.tsx'),
+    sourceFor('app/llms.txt/route.ts'),
+  ]);
+  assert.match(guidesComponent, /href="#peg-locations-heading"/);
+  assert.match(guidesComponent, /href="#faq-heading"/);
+  assert.match(achievementsPage, /const lastChecked = '2026-12-09';/);
+  assert.match(achievementsPage, /'@type':\s*'FAQPage'/);
+  assert.match(contactPage, /v1\.6\.0/);
+  assert.match(llmsRoute, /Official Game Facts, Pricing & 2026 Awards Snapshot/);
+  assert.match(llmsRoute, /Golden Joystick Awards 2026/);
 
   // Total indexable guides count unchanged (no thin page inflation)
   assert.equal(guides.filter((entry) => entry.indexable).length, 15);

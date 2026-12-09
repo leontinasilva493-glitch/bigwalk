@@ -42,6 +42,14 @@ const multiplayerFaqs = [
     question: 'Why is my Big Walk Join Code using letters and numbers now?',
     answer: 'Official patch 1.6.0 updated Join Codes to an alphanumeric format (both letters and numbers) and improved networking error prompts. If a friend cannot join, verify that everyone is on version 1.6.x and entering the Session Password.',
   },
+  {
+    question: 'Does Big Walk have a Friend’s Pass or free guest pass?',
+    answer: 'No. Unlike It Takes Two, Big Walk does not offer a Friend’s Pass — every player in your 2–12 player group must own a copy ($19.99 USD standard price on Steam, Mac App Store, PS5, or Switch 2). Groups looking for discounts can check Steam co-op bundles (such as Big Walk × PEAK), seasonal sales like the Steam Winter Sale (Dec 17, 2026 – Jan 4, 2027), or existing PS Plus Essential libraries from its debut month.',
+  },
+  {
+    question: 'How do you fix Big Walk voice dropouts, Windows 11 freezes, or black screens?',
+    answer: 'First update every player to v1.6.0 (which fixes the Windows Smart App Control crash). If everyone experiences voice dropouts or rubber-banding, have the host lower graphics settings or cap FPS — the official FAQ confirms low host framerate disrupts networking. On Windows 11, disable the conflicting inpoutx64.sys driver if the game freezes, and reinstall both x64 and x86 Microsoft Visual C++ Redistributables if loading into a session shows a black screen.',
+  },
 ];
 
 const sources = [
@@ -122,14 +130,31 @@ export default function MultiplayerPage() {
           <section className="guide-section" aria-labelledby="crossplay">
             <h2 id="crossplay">Does Big Walk Support Crossplay on PS5, PC, Mac &amp; Switch 2?</h2>
             <p>
-              Yes. The official FAQ confirms cross-platform play across Windows PC (Steam), Mac (Steam and Mac App Store,
-              winner of Apple&apos;s 2026 Mac Game of the Year), PlayStation 5, and Nintendo Switch 2 in the same online session.
+              Yes. The official FAQ confirms cross-platform play across Windows PC (Steam), Mac (Steam and Mac App Store),
+              PlayStation 5, and Nintendo Switch 2 in the same online session. Following its August 4, 2026 launch, Big Walk
+              won Apple&apos;s <strong>2026 Mac Game of the Year</strong> and the <strong>Golden Joystick 2026 Critics&apos; Choice Award</strong>,
+              and earned four nominations at <strong>The Game Awards 2026</strong> (<em>Best Multiplayer</em>, <em>Best Independent Game</em>,
+              <em>Best Family Game</em>, and <em>Games for Impact</em>).
             </p>
             <ul className="check-list">
               <li>PS5 to PC &amp; Mac (Steam / Mac App Store): supported.</li>
               <li>PS5 to Nintendo Switch 2: supported.</li>
               <li>PC &amp; Mac to Nintendo Switch 2: supported.</li>
               <li><strong>v1.6.0 Join Codes:</strong> Cross-platform invites now use an alphanumeric Join Code (letters + numbers) plus a Session Password, and every player&apos;s first two version numbers must match (<code>1.6.x</code>).</li>
+            </ul>
+          </section>
+
+          <section className="guide-section" aria-labelledby="friends-pass-pricing">
+            <h2 id="friends-pass-pricing">Does Big Walk Have a Friend&apos;s Pass, Co-op Bundles, or Deals?</h2>
+            <p>
+              <strong>No Friend&apos;s Pass exists:</strong> every player in your 2–12 person session needs their own copy of
+              Big Walk on PC, Mac, PS5, or Switch 2 (there is no guest-pass invite like <em>It Takes Two</em>, and there are
+              zero in-game microtransactions or battle passes).
+            </p>
+            <ul className="check-list">
+              <li><strong>Standard Base Price:</strong> $19.99 USD across Steam, Mac App Store, PlayStation Store, and Nintendo eShop.</li>
+              <li><strong>Steam Co-op Bundles &amp; Seasonal Sales:</strong> Steam buyers can stack discounts via multi-game co-op bundles (such as the <em>Big Walk × PEAK</em> bundle and award-nominee bundles) or watch major seasonal events like the <strong>Steam Winter Sale (December 17, 2026 – January 4, 2027)</strong>.</li>
+              <li><strong>PlayStation Plus Status:</strong> Big Walk debuted in the August 2026 PS Plus monthly games lineup on PS5 — players who claimed it during that window keep full crossplay access while subscribed.</li>
             </ul>
           </section>
 
@@ -177,6 +202,16 @@ export default function MultiplayerPage() {
               save to another player, though patch <code>1.6.0</code> automatically falls back to backup saves on Windows
               and Mac in more corrupted-file cases.
             </p>
+          </section>
+
+          <section className="guide-section" aria-labelledby="troubleshooting">
+            <h2 id="troubleshooting">Official v1.6.0 PC &amp; Network Troubleshooting</h2>
+            <ul className="check-list">
+              <li><strong>Host Low FPS Causes Group Voice Dropouts:</strong> The official House House FAQ notes that if the host runs at a low graphics framerate, every connected player can suffer erratic movement and voice cutouts. Have the host lower quality settings, enable Frame Rate Limit / half-rate Vsync, or switch hosting on a new walk to a faster machine.</li>
+              <li><strong>Windows Smart App Control Crash:</strong> Fixed in official patch <code>1.6.0</code> — update via Steam before launching.</li>
+              <li><strong>Windows 11 <code>inpoutx64.sys</code> Freezes or Stutter:</strong> Official FAQ advisory confirms an August 2026 Windows 11 update causes freezes or crashes when the legacy <code>inpoutx64.sys</code> driver is active; disable that driver if affected.</li>
+              <li><strong>Black Screen Loading Into a Session (Windows):</strong> After verifying GPU drivers, reinstall both the latest <code>x64</code> and <code>x86</code> Microsoft Visual C++ Redistributable packages as instructed by the official FAQ.</li>
+            </ul>
           </section>
 
           <section className="route-overview" aria-labelledby="multiplayer-faq">

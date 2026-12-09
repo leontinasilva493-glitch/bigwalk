@@ -68,7 +68,7 @@ export default function MapPage() {
           <div>
             <p className="hint-block__kicker">WHEN TO USE THIS MAP</p>
             <h2>Keep first-session discovery intact</h2>
-            <p>Community feedback repeatedly recommends natural exploration for a first walk. The map is most useful when a group is backtracking, missing one object, planning a short session, or auditing 100% completion.</p>
+            <p>Community feedback repeatedly recommends natural exploration for a first walk (patch <code>1.6.0</code> even aligns the night-sky stars accurately to the real-life Southern Hemisphere sky for compass-free night orientation). The map is most useful when a group is backtracking, missing one object, planning a short session, or auditing 100% completion.</p>
           </div>
         </section>
 

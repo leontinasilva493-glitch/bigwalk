@@ -51,7 +51,7 @@ test('true ending guide answers safe continuation and exposes a same-host 100 pe
   const guide = catalogue.guideBySlug('walkthrough/true-ending');
   assert.equal(guide.gameVersion, '1.6.0');
   assert.equal(guide.sourceCheckedAt, '2026-08-28');
-  assert.equal(guide.updated, '2026-08-28');
+  assert.equal(guide.updated, '2026-12-09');
   assert.match(guide.routeNotice.heading, /keep playing|continue/i);
   assert.match(guide.routeNotice.answer, /same host save/i);
   assert.match(guide.routeNotice.answer, /official.*does not|not.*official|community|completion sources/i);
@@ -71,5 +71,5 @@ test('true ending guide answers safe continuation and exposes a same-host 100 pe
 
   const endingEntry = sitemap.buildSitemapEntries({ guides: catalogue.guides, siteSections: catalogue.siteSections })
     .find((entry) => entry.path === '/walkthrough/true-ending');
-  assert.equal(endingEntry.lastModified, '2026-08-28');
+  assert.equal(endingEntry.lastModified, '2026-12-09');
 });

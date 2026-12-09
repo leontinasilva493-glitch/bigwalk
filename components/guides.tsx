@@ -532,16 +532,24 @@ export function NextStepRecommendations({ guide }: { guide: Guide }) {
 }
 
 export function GuideToc({ guide }: { guide: Guide }) {
+  const hasFaqs = 'faqs' in guide && Array.isArray(guide.faqs) && guide.faqs.length > 0;
+
   if ('answerFirstMvp' in guide && guide.answerFirstMvp) {
+    const hasPegLocations = 'pegLocationsRows' in guide.answerFirstMvp
+      && Array.isArray(guide.answerFirstMvp.pegLocationsRows)
+      && guide.answerFirstMvp.pegLocationsRows.length > 0;
+
     return (
       <nav id="guide-start" className="guide-toc" aria-label="On this page">
         <p>On this page</p>
         <a href="#quick-answer-heading">Quick answer</a>
         <a href="#console-location-heading">Console location</a>
+        {hasPegLocations ? <a href="#peg-locations-heading">Peg locations</a> : null}
         <a href="#missing-peg-heading">Missing peg</a>
         <a href="#solution-heading">Solution</a>
         <a href="#community-leads-heading">Location leads</a>
         <a href="#recovery-heading">Recovery</a>
+        {hasFaqs ? <a href="#faq-heading">FAQ</a> : null}
         <a href="#sources-heading">Sources</a>
       </nav>
     );
@@ -573,6 +581,7 @@ export function GuideToc({ guide }: { guide: Guide }) {
       {hasCompletionChecklist ? <a href="#completion-checklist-heading">100% checklist</a> : null}
       {hasSolution ? <a href="#solution-heading">Solution</a> : null}
       {hasRecovery ? <a href="#recovery-heading">Recovery</a> : null}
+      {hasFaqs ? <a href="#faq-heading">FAQ</a> : null}
       {hasSources ? <a href="#sources-heading">Sources</a> : null}
     </nav>
   );
@@ -738,12 +747,10 @@ export function RelatedGuides({ guide }: { guide: Guide }) {
 export function GuideFaqSection({ guide }: { guide: Guide }) {
   if (!('faqs' in guide) || !Array.isArray(guide.faqs) || guide.faqs.length === 0) return null;
 
-  const faqHeadingId = `faq-${guide.slug.replaceAll('/', '-')}`;
-
   return (
-    <section className="route-overview" aria-labelledby={faqHeadingId}>
+    <section id="faq" className="route-overview" aria-labelledby="faq-heading">
       <p className="hint-block__kicker">FREQUENTLY ASKED QUESTIONS</p>
-      <h2 id={faqHeadingId}>Common {guide.area} questions</h2>
+      <h2 id="faq-heading">Common {guide.area} questions</h2>
       <div className="route-recovery__mobile-list" style={{ display: 'grid', gap: '0.75rem' }}>
         {guide.faqs.map((faq) => (
           <article className="route-recovery__mobile-card" key={faq.question}>
