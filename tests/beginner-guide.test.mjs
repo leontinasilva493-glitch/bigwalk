@@ -21,7 +21,7 @@ test('beginner guide is a publishable spoiler-light first-session handbook', () 
   assert.equal(page.evidenceLevel, 'corroborated');
   assert.equal(page.title, 'Big Walk Beginner Guide — First Session Tips, Saves & Co-op Setup');
   assert.equal(page.h1, 'Big Walk Beginner Guide: What to Know Before Your First Walk');
-  assert.equal(page.updated, '2026-08-28');
+  assert.equal(page.updated, '2026-12-10');
   assert.match(page.description, /spoiler-light/i);
 });
 

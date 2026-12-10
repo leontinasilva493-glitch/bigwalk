@@ -279,6 +279,32 @@ export default function HomePage() {
                 detail can vary by version or world size. Reports that disagree stay clearly labelled until the route is confirmed.
               </p>
             </div>
+            <div className="home-reference__grid">
+              <article>
+                <h3>1. First walk &amp; co-op setup</h3>
+                <p>
+                  Choose a dependable host and world size in the <Link href="/beginner-guide">Big Walk Beginner Guide</Link>,
+                  verify v1.6.0 Join Codes and Echo Cancellation on <Link href="/multiplayer">Crossplay &amp; Platforms</Link>,
+                  then clear the fixed <Link href="/walkthrough/crosswalk">Crosswalk drawbridge route</Link>.
+                </p>
+              </article>
+              <article>
+                <h3>2. Four colour towers &amp; transport</h3>
+                <p>
+                  Compare unlock order in the <Link href="/walkthrough">Walkthrough Route Center</Link> or <Link href="/map">Interactive Island Map</Link>:
+                  open the <Link href="/walkthrough/red-tower-map-room">Red Tower Map Room</Link>, <Link href="/walkthrough/blue-tower-train">Blue Tower Train</Link>,{' '}
+                  <Link href="/walkthrough/green-tower-chairlift">Green Tower Chairlift</Link>, and <Link href="/walkthrough/yellow-tower-tunnels">Yellow Tower Tunnels</Link>.
+                </p>
+              </article>
+              <article>
+                <h3>3. Post-game 100% &amp; Purple Challenges</h3>
+                <p>
+                  After <Link href="/walkthrough/black-tower">Black Tower</Link> and the <Link href="/puzzles/black-sphere">Black Sphere finale</Link>,
+                  clear <Link href="/puzzles/purple-challenges">All 7 Purple Challenges</Link>, combine 15 rewards for the{' '}
+                  <Link href="/walkthrough/true-ending">True Ending White Key</Link>, and finish all <Link href="/achievements">13 Trophies &amp; Achievements</Link>.
+                </p>
+              </article>
+            </div>
             <Link className="text-link" href="/puzzles">
               Browse all verified puzzle solutions
               <span aria-hidden="true"> →</span>

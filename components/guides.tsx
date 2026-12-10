@@ -198,11 +198,36 @@ export function AnswerFirstPuzzleGuide({ guide }: { guide: Guide }) {
                   <tr key={row.pegType}>
                     <th scope="row">{row.pegType}</th>
                     <td>{row.visualCue}</td>
-                    <td>{row.islandLocation}</td>
+                    <td>
+                      {row.islandLocation}
+                      {'relatedLinks' in row && Array.isArray(row.relatedLinks) && row.relatedLinks.length > 0 ? (
+                        <div className="peg-row-links">
+                          {row.relatedLinks.map((link: { href: string; label: string }) => (
+                            <Link href={link.href} key={link.href}>{link.label} →</Link>
+                          ))}
+                        </div>
+                      ) : null}
+                    </td>
                   </tr>
                 ))}
               </tbody>
             </table>
+          </div>
+          <div className="route-recovery__mobile-list">
+            {mvp.pegLocationsRows.map((row) => (
+              <details className="route-recovery__mobile-card" key={row.pegType}>
+                <summary>{row.pegType}</summary>
+                <p><strong>What you see:</strong> {row.visualCue}</p>
+                <p><strong>Where to search:</strong> {row.islandLocation}</p>
+                {'relatedLinks' in row && Array.isArray(row.relatedLinks) && row.relatedLinks.length > 0 ? (
+                  <div className="peg-row-links">
+                    {row.relatedLinks.map((link: { href: string; label: string }) => (
+                      <Link href={link.href} key={link.href}>{link.label} →</Link>
+                    ))}
+                  </div>
+                ) : null}
+              </details>
+            ))}
           </div>
           {'patchRecoveryNote' in mvp && mvp.patchRecoveryNote ? (
             <p className="answer-first-quick__warning">{mvp.patchRecoveryNote}</p>

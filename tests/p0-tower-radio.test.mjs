@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { guideBySlug, guides } from '../lib/content.mjs';
 
-const today = '2026-08-10';
+const today = '2026-12-10';
 
 test('Green Tower chairlift guide matches the publishable tower-route contract', () => {
   const guide = guideBySlug('walkthrough/green-tower-chairlift');

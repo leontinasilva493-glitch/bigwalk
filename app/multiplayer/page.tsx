@@ -1,11 +1,12 @@
 import type { Metadata } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from '../../components/json-ld';
 import { PrimarySources } from '../../components/primary-sources';
 import { SiteFooter, SiteHeader } from '../../components/site';
 import { site } from '../../lib/content.mjs';
 
-const lastChecked = '2026-12-09';
+const lastChecked = '2026-12-10';
 
 const title = 'Big Walk Crossplay, Couch Co-op & Platforms Explained';
 const description =
@@ -192,6 +193,18 @@ export default function MultiplayerPage() {
               the official Big Walk Discord, Steam Discussions, or the pinned <code>r/BigWalk</code> LFG thread, then
               share a private Join Code only after confirming everyone is on the same game version.
             </p>
+            <figure className="guide-locator">
+              <Image
+                src="/images/editorial/big-walk-find-players-lfg-guide.webp"
+                width={1536}
+                height={1024}
+                alt="Editorial field illustration of Big Walk co-op walkers coordinating an online group session"
+                sizes="(max-width: 760px) 100vw, 720px"
+              />
+              <figcaption>
+                <span>Match your host world size (2-player, 3-player, or 4+) to regular group attendance before sharing a v1.6.0 alphanumeric Join Code.</span>
+              </figcaption>
+            </figure>
           </section>
 
           <section className="guide-section" aria-labelledby="hosting">
@@ -230,7 +243,10 @@ export default function MultiplayerPage() {
             <ul>
               <li><Link href="/beginner-guide">Beginner guide: host setup &amp; world size</Link></li>
               <li><Link href="/walkthrough/crosswalk">Crosswalk opening route</Link></li>
+              <li><Link href="/walkthrough">Walkthrough route center: Red, Blue, Green &amp; Yellow Towers</Link></li>
+              <li><Link href="/map">Interactive island map &amp; landmark checklist</Link></li>
               <li><Link href="/puzzles">All puzzle solutions &amp; hints</Link></li>
+              <li><Link href="/puzzles/purple-challenges">All 7 post-game Purple Challenges</Link></li>
               <li><Link href="/achievements">Trophy &amp; achievement checklist</Link></li>
             </ul>
           </section>

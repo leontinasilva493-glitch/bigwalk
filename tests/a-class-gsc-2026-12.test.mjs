@@ -143,3 +143,46 @@ test('emerging GSC query aliases, v1.6.0 official patch facts, and FAQPage JSON-
   // Total indexable guides count unchanged (no thin page inflation)
   assert.equal(guides.filter((entry) => entry.indexable).length, 15);
 });
+
+test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle contextual links, fresh lastmod, and non-HTML X-Robots-Tag', async () => {
+  const { siteSections } = await import('../lib/content.mjs');
+  const { buildSitemapEntries } = await import('../lib/sitemap-content.mjs');
+  const { mapPoints } = await import('../lib/map-content.mjs');
+  const [nextConfig, homePage, mapPage] = await Promise.all([
+    sourceFor('next.config.mjs'),
+    sourceFor('app/page.tsx'),
+    sourceFor('app/map/page.tsx'),
+  ]);
+
+  // 1. All 23 sitemap entries carry December 2026 revised lastmod (zero stale 2026-08 dates)
+  const sitemapEntries = buildSitemapEntries({ guides, siteSections });
+  assert.equal(sitemapEntries.length, 23);
+  for (const entry of sitemapEntries) {
+    assert.match(entry.lastModified, /^2026-12-/, `expected December 2026 lastModified on ${entry.path}, got ${entry.lastModified}`);
+  }
+
+  // 2. Non-HTML icon/manifest assets carry X-Robots-Tag: noindex
+  assert.match(nextConfig, /X-Robots-Tag/);
+  assert.match(nextConfig, /\/manifest\.webmanifest/);
+
+  // 3. Map page exposes SSR landmark directory covering all 23 points + hub links
+  assert.equal(mapPoints.length, 23);
+  assert.match(mapPage, /id="island-directory-heading"/);
+  assert.match(mapPage, /href="\/puzzles\/purple-challenges"/);
+
+  // 4. Homepage <main> links directly to /beginner-guide and /puzzles/purple-challenges
+  assert.match(homePage, /href="\/beginner-guide"/);
+  assert.match(homePage, /href="\/puzzles\/purple-challenges"/);
+
+  // 5. Forget-Me-Not #peg-locations links contextually to unindexed sibling guides
+  const pegGuide = guideBySlug('puzzles/peg-puzzle');
+  const pegRowHrefs = pegGuide.answerFirstMvp.pegLocationsRows.flatMap((row) => (row.relatedLinks ?? []).map((l) => l.href));
+  assert.ok(pegRowHrefs.length >= 10);
+  assert.ok(pegRowHrefs.includes('/puzzles/green-chair-headphones'));
+  assert.ok(pegRowHrefs.includes('/puzzles/purple-challenges'));
+
+  // 6. Every indexable guide now exposes FAQPage data (>= 2 FAQs)
+  for (const guide of guides.filter((entry) => entry.indexable)) {
+    assert.ok(Array.isArray(guide.faqs) && guide.faqs.length >= 2, `expected FAQs on ${guide.slug}`);
+  }
+});

@@ -1487,6 +1487,11 @@ h3 {
 .map-notes > div { padding: 26px; border-top: 4px solid var(--forest); background: var(--surface); }
 .map-notes h2 { margin: 7px 0 10px; }
 .map-notes p:last-child { margin-bottom: 0; color: var(--ink-2); line-height: 1.65; }
+.map-directory { margin-block: 12px 44px; padding: 28px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface); }
+.map-directory h2 { margin-bottom: 10px; }
+.map-directory > p { max-width: 760px; margin: 0 0 18px; color: var(--ink-2); }
+.peg-row-links { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 8px; font-size: .84rem; font-weight: 600; }
+.peg-row-links a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 900px) {
   .map-controls { grid-template-columns: 1fr; }

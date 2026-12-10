@@ -1,3 +1,4 @@
+import Image from 'next/image';
 import Link from 'next/link';
 import { JsonLd } from './json-ld';
 import { SiteFooter, SiteHeader } from './site';
@@ -189,6 +190,18 @@ export function BeginnerGuideArticle({ page }: { page: BeginnerPage }) {
           <section className="beginner-section" aria-labelledby="first-session-mistakes">
             <p className="hint-block__kicker">AVOIDABLE FRICTION</p>
             <h2 id="first-session-mistakes">First-session mistakes</h2>
+            <figure className="guide-locator">
+              <Image
+                src="/images/editorial/big-walk-troubleshooting-help-fixes-guide.webp"
+                width={1536}
+                height={1024}
+                alt="Editorial field guide illustration showing co-op walkers checking trail landmarks and communication tools"
+                sizes="(max-width: 760px) 100vw, 720px"
+              />
+              <figcaption>
+                <span>Agree on one regroup landmark and keep proximity tools assigned before splitting across the island.</span>
+              </figcaption>
+            </figure>
             <div className="beginner-mistakes">
               {content.mistakes.map((mistake) => <article key={mistake.title}><h3>{mistake.title}</h3><p>{mistake.body}</p></article>)}
             </div>

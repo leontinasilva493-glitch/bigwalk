@@ -10,7 +10,7 @@ test('purple challenges is an indexable seven-challenge directory with evidence-
   assert.equal(page.indexable, true);
   assert.equal(page.status, 'published');
   assert.equal(page.title, 'Purple Challenges in Big Walk — All 7 Listed with Locations');
-  assert.equal(page.updated, '2026-08-25');
+  assert.equal(page.updated, '2026-12-10');
   assert.equal(page.challenges.length, 7);
   assert.ok(page.challenges.every((challenge) => (
     challenge.name
