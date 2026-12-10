@@ -32,6 +32,7 @@ test('source-bearing page shells place the shared primary source footer after re
     '../components/evidence-page.tsx',
     '../app/multiplayer/page.tsx',
     '../app/achievements/page.tsx',
+    '../app/items/page.tsx',
   ];
 
   for (const file of files) {
@@ -50,6 +51,7 @@ test('public page source headings use the single primary sources label', async (
     '../app/multiplayer/page.tsx',
     '../app/achievements/page.tsx',
     '../app/map/page.tsx',
+    '../app/items/page.tsx',
   ];
   const bannedHeadings = [
     'Sources and evidence limits',

@@ -21,6 +21,8 @@ const quickChips = [
   { label: 'Bowling / Heavy Ball', query: 'bowling ball' },
   { label: '4166 / 1466', query: '4166' },
   { label: 'Station 6', query: 'station 6' },
+  { label: 'Walkie-Talkies & Belt', query: 'walkie talkie' },
+  { label: 'Transfer Host Save', query: 'transfer save' },
 ];
 
 export function ClueFinder({ items }: { items: ClueFinderItem[] }) {

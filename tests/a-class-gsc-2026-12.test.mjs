@@ -154,9 +154,9 @@ test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle context
     sourceFor('app/map/page.tsx'),
   ]);
 
-  // 1. All 23 sitemap entries carry December 2026 revised lastmod (zero stale 2026-08 dates)
+  // 1. All 24 sitemap entries carry December 2026 revised lastmod (zero stale 2026-08 dates)
   const sitemapEntries = buildSitemapEntries({ guides, siteSections });
-  assert.equal(sitemapEntries.length, 23);
+  assert.equal(sitemapEntries.length, 24);
   for (const entry of sitemapEntries) {
     assert.match(entry.lastModified, /^2026-12-/, `expected December 2026 lastModified on ${entry.path}, got ${entry.lastModified}`);
   }
@@ -185,4 +185,31 @@ test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle context
   for (const guide of guides.filter((entry) => entry.indexable)) {
     assert.ok(Array.isArray(guide.faqs) && guide.faqs.length >= 2, `expected FAQs on ${guide.slug}`);
   }
+});
+
+test('Batch 1 expansion: /items hub and /multiplayer PC/Mac save transfer + playtime sections pass all SEO contracts', async () => {
+  const { islandItems, itemFaqs, itemsPageMeta } = await import('../lib/items-content.mjs');
+  const [itemsPage, multiplayerPage, achievementsPage, clueFinder] = await Promise.all([
+    sourceFor('app/items/page.tsx'),
+    sourceFor('app/multiplayer/page.tsx'),
+    sourceFor('app/achievements/page.tsx'),
+    sourceFor('components/clue-finder.tsx'),
+  ]);
+
+  assert.equal(itemsPageMeta.slug, 'items');
+  assert.ok(islandItems.length >= 10);
+  assert.ok(itemFaqs.length >= 5);
+  assert.match(itemsPage, /canonical:\s*'\/items'/);
+  assert.match(itemsPage, /'@type':\s*'CollectionPage'/);
+  assert.match(itemsPage, /'@type':\s*'FAQPage'/);
+  assert.match(itemsPage, /id="hands-free-heading"/);
+
+  assert.match(multiplayerPage, /id="save-file-transfer"/);
+  assert.match(multiplayerPage, /AppData\\LocalLow\\House House\\Big Walk\\user_data\\save_games/);
+  assert.match(multiplayerPage, /id="how-long-to-beat"/);
+
+  assert.match(achievementsPage, /Big Pack[\s\S]*related:\s*'\/items'/);
+  assert.match(achievementsPage, /Big Help[\s\S]*related:\s*'\/items'/);
+  assert.match(clueFinder, /Walkie-Talkies & Belt/);
+  assert.match(clueFinder, /Transfer Host Save/);
 });

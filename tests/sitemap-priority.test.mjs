@@ -23,7 +23,7 @@ test('sitemap keeps supporting routes in P1 with zero unranked stragglers', () =
   assert.ok(entries.slice(p1Start).every((entry) => entry.priorityBand === 'P1'));
 });
 
-test('sitemap includes all 23 pure indexable canonicals and excludes pruned/legal routes', () => {
+test('sitemap includes all 24 pure indexable canonicals and excludes pruned/legal routes', () => {
   const entries = buildSitemapEntries({ guides, siteSections });
   const paths = entries.map((entry) => entry.path);
   const expectedContentPaths = [
@@ -42,7 +42,7 @@ test('sitemap includes all 23 pure indexable canonicals and excludes pruned/lega
     '/contact',
   ];
 
-  assert.equal(entries.length, 23);
+  assert.equal(entries.length, 24);
   assert.equal(new Set(paths).size, entries.length);
   for (const path of expectedContentPaths) assert.ok(paths.includes(path), `${path} should be discoverable`);
   for (const path of excludedPaths) assert.ok(!paths.includes(path), `${path} must stay out of sitemap`);

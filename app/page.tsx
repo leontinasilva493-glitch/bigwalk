@@ -57,24 +57,44 @@ const demandSlugSet = new Set<string>(homepageDemandGuideSlugs);
 const puzzleGuides = guides.filter((guide) => guide.kind === 'puzzle' && guide.indexable && !demandSlugSet.has(guide.slug));
 const walkthroughGuides = guides.filter((guide) => guide.kind === 'walkthrough' && guide.indexable && !demandSlugSet.has(guide.slug));
 const visualCueGuides = guides.filter((guide) => guide.kind === 'puzzle' && guide.indexable && guide.slug !== 'puzzles/peg-puzzle');
-const finderItems = guides
-  .filter((guide) => guide.indexable)
-  .map((guide) => ({
-    slug: guide.slug,
-    h1: guide.h1,
-    area: guide.area,
-    tower: guide.tower,
-    kind: guide.kind,
-    keywords: [
-      guide.h1,
-      guide.title,
-      guide.area,
-      guide.tower,
-      ...(guide.aliases ?? []),
-      ...(guide.visualCues ?? []),
-      ...(guide.nearbyLandmarks ?? []),
-    ].join(' ').toLowerCase(),
-  }));
+const finderItems = [
+  ...guides
+    .filter((guide) => guide.indexable)
+    .map((guide) => ({
+      slug: guide.slug,
+      h1: guide.h1,
+      area: guide.area,
+      tower: guide.tower,
+      kind: guide.kind,
+      keywords: [
+        guide.h1,
+        guide.title,
+        guide.area,
+        guide.tower,
+        ...(guide.aliases ?? []),
+        ...(guide.visualCues ?? []),
+        ...(guide.nearbyLandmarks ?? []),
+      ].join(' ').toLowerCase(),
+    })),
+  {
+    slug: 'items',
+    h1: 'Big Walk All Items, Wearable Gear & Tool Locations',
+    area: '8 Walkie-Talkies, Belts, Backpacks & GPS',
+    tower: 'Island Gear',
+    kind: 'items',
+    keywords:
+      'all items gear tools walkie talkie walkie-talkie belt hip bag hands free backpack big pack big help megaphone flashlight lantern flare gun gps compass whiteboard bell',
+  },
+  {
+    slug: 'multiplayer#save-file-transfer',
+    h1: 'PC & Mac Save File Location & Host Save Transfer (.sav)',
+    area: 'Continue Without Original Host & Playtime',
+    tower: 'Multiplayer & Saves',
+    kind: 'saves',
+    keywords:
+      'save file location transfer save continue without host appdata locallow sav savesync backup save how long to beat playtime hours',
+  },
+];
 const directoryStats = homepageDirectoryStats();
 const featuredGuides = homepageFeaturedGuideSlugs
   .map((slug) => guides.find((guide) => guide.slug === slug))
@@ -281,11 +301,12 @@ export default function HomePage() {
             </div>
             <div className="home-reference__grid">
               <article>
-                <h3>1. First walk &amp; co-op setup</h3>
+                <h3>1. First walk, gear &amp; co-op saves</h3>
                 <p>
-                  Choose a dependable host and world size in the <Link href="/beginner-guide">Big Walk Beginner Guide</Link>,
-                  verify v1.6.0 Join Codes and Echo Cancellation on <Link href="/multiplayer">Crossplay &amp; Platforms</Link>,
-                  then clear the fixed <Link href="/walkthrough/crosswalk">Crosswalk drawbridge route</Link>.
+                  Choose a dependable host in the <Link href="/beginner-guide">Big Walk Beginner Guide</Link>,
+                  check v1.6.0 Join Codes or <Link href="/multiplayer#save-file-transfer">PC/Mac host save transfer</Link> on <Link href="/multiplayer">Crossplay &amp; Platforms</Link>,
+                  grab hands-free Belts &amp; Walkie-Talkies in <Link href="/items">All Items &amp; Gear</Link>,
+                  then clear the <Link href="/walkthrough/crosswalk">Crosswalk drawbridge route</Link>.
                 </p>
               </article>
               <article>

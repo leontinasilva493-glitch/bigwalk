@@ -10,6 +10,7 @@ const routeFiles = [
   '../app/walkthrough/page.tsx',
   '../app/beginner-guide/page.tsx',
   '../app/achievements/page.tsx',
+  '../app/items/page.tsx',
 ];
 
 test('the consolidated v3 hubs exist with zero orphan draft routes', async () => {
@@ -30,7 +31,7 @@ test('all surviving guide and section records are indexable and corroborated', (
   )));
   assert.deepEqual(
     siteSections.map((section) => section.slug).sort(),
-    ['achievements', 'beginner-guide', 'multiplayer', 'puzzles/purple-challenges', 'walkthrough'],
+    ['achievements', 'beginner-guide', 'items', 'multiplayer', 'puzzles/purple-challenges', 'walkthrough'],
   );
   assert.ok(siteSections.every((section) => section.indexable === true && section.status === 'published'));
 });

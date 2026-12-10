@@ -121,6 +121,7 @@ export default function MapPage() {
             <span>Core hubs:</span>
             <Link href="/puzzles">All Puzzle Solutions</Link>
             <Link href="/walkthrough">Tower &amp; Route Center</Link>
+            <Link href="/items">All Items &amp; Walkie-Talkies</Link>
             <Link href="/puzzles/purple-challenges">All 7 Purple Challenges</Link>
             <Link href="/achievements">13 Trophies &amp; Achievements</Link>
             <Link href="/multiplayer">Crossplay &amp; v1.6.0 Co-op</Link>

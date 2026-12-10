@@ -11,6 +11,7 @@ const navigation = [
 ] as const;
 
 const secondaryNavigation = [
+  { href: '/items', label: 'Items & Gear', key: 'items' },
   { href: '/puzzles/peg-puzzle', label: 'Forget-Me-Not Puzzle', key: 'forget-me-not' },
   { href: '/puzzles/green-chair-headphones', label: 'Music Chair & Headphones', key: 'music-chair' },
   { href: '/walkthrough/true-ending', label: 'True Ending & Silver Key', key: 'true-ending' },
@@ -76,6 +77,7 @@ export function SiteFooter() {
         <Link href="/puzzles">Puzzles</Link>
         <Link href="/walkthrough">Walkthroughs</Link>
         <Link href="/map">Map</Link>
+        <Link href="/items">Items &amp; Gear</Link>
         <Link href="/achievements">Achievements</Link>
         <Link href="/multiplayer">Multiplayer</Link>
         <Link href="/beginner-guide">Beginner Guide</Link>

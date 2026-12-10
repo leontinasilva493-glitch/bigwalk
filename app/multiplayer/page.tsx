@@ -51,11 +51,21 @@ const multiplayerFaqs = [
     question: 'How do you fix Big Walk voice dropouts, Windows 11 freezes, or black screens?',
     answer: 'First update every player to v1.6.0 (which fixes the Windows Smart App Control crash). If everyone experiences voice dropouts or rubber-banding, have the host lower graphics settings or cap FPS — the official FAQ confirms low host framerate disrupts networking. On Windows 11, disable the conflicting inpoutx64.sys driver if the game freezes, and reinstall both x64 and x86 Microsoft Visual C++ Redistributables if loading into a session shows a black screen.',
   },
+  {
+    question: 'Where is the Big Walk save file location on PC, and can you transfer a host save?',
+    answer: 'Big Walk has no built-in host migration menu on consoles, so PS5 and Nintendo Switch 2 saves stay on the original host account. On Windows PC, however, local world files are stored in %USERPROFILE%\\AppData\\LocalLow\\House House\\Big Walk\\user_data\\save_games (on Mac, under ~/Library/Application Support/House House/Big Walk/user_data/save_games). With the game closed on both computers, copy both the active .sav file and its .sav.bak backup file into the new host’s save_games folder so your group can continue when the original PC host is offline.',
+  },
+  {
+    question: 'How long does it take to beat Big Walk?',
+    answer: 'Most co-op groups finish the main Big Walk story (reaching the Black Tower, the Wall, and Big Goodbye) in 12 to 15 hours across several sessions. Clearing extra island puzzles averages 14 to 16 hours, while a full 100% completionist run (all 7 post-game Purple Challenges, the 15-slot White Key route, and all 13 trophies) takes roughly 18 to 22 hours.',
+  },
 ];
 
 const sources = [
   { title: 'Big Walk FAQ', publisher: 'House House', url: 'https://bigwalk.game/faq/' },
   { title: 'Big Walk Version History (v1.6.0)', publisher: 'House House', url: 'https://bigwalk.game/history/' },
+  { title: 'Big Walk Steam Community Guides Hub', publisher: 'Steam Community', url: 'https://steamcommunity.com/app/1478500/guides/' },
+  { title: 'Big Walk Playtime Averages', publisher: 'HowLongToBeat', url: 'https://howlongtobeat.com/' },
   { title: 'Does Big Walk have crossplay?', publisher: 'GamesRadar+', url: 'https://www.gamesradar.com/games/co-op/big-walk-crossplay-matchmaking/' },
   { title: 'Big Walk Platforms and Crossplay Explained', publisher: 'G2A News', url: 'https://www.g2a.com/news/features/big-walk-platforms-and-crossplay-explained/' },
   { title: 'Is Big Walk cross-play?', publisher: 'RadioTimes', url: 'https://www.radiotimes.com/technology/gaming/is-big-walk-cross-play-explained/' },
@@ -212,9 +222,84 @@ export default function MultiplayerPage() {
             <p>
               The host keeps the save and world progress. When the group continues, that same host must launch the saved
               world again and share the new alphanumeric Join Code; official sources do not support transferring a host
-              save to another player, though patch <code>1.6.0</code> automatically falls back to backup saves on Windows
-              and Mac in more corrupted-file cases.
+              save through an in-game menu, though patch <code>1.6.0</code> automatically falls back to backup saves on
+              Windows and Mac in more corrupted-file cases and patch <code>1.5.1</code> displays the exact save name
+              before deletion so hosts do not wipe the wrong walk.
             </p>
+          </section>
+
+          <section className="guide-section" aria-labelledby="save-file-transfer">
+            <h2 id="save-file-transfer">PC &amp; Mac Save File Location &amp; How to Continue Without the Original Host</h2>
+            <p>
+              While PlayStation 5 and Nintendo Switch 2 saves remain tied to the console host&apos;s profile, <strong>Windows PC and Mac groups can manually hand off the world file</strong> so another friend can host when the original creator is offline:
+            </p>
+            <ol className="solution-steps">
+              <li>
+                <span>01</span>
+                <div>
+                  <h3>Close Big Walk completely on both machines</h3>
+                  <p>Have everyone exit the session cleanly and close the game so autosave writing and Steam Cloud synchronization finish before copying files.</p>
+                </div>
+              </li>
+              <li>
+                <span>02</span>
+                <div>
+                  <h3>Open the local save_games folder</h3>
+                  <p>
+                    On Windows, press <code>Win + R</code>, paste <code>%USERPROFILE%\AppData\LocalLow\House House\Big Walk\user_data\save_games</code>, and press Enter. On Mac, check <code>~/Library/Application Support/House House/Big Walk/user_data/save_games</code>. (If the folder does not exist yet on the new host&apos;s computer, launch and exit one fresh world once so the directory initializes.)
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span>03</span>
+                <div>
+                  <h3>Copy both the .sav and .sav.bak files</h3>
+                  <p>Always send the active world <code>.sav</code> file together with its matching <code>.sav.bak</code> backup file. Patch <code>1.6.0</code> uses <code>.sav.bak</code> for automatic recovery if a file transfer is interrupted, and keeping both preserves your 15-reward <Link href="/walkthrough/true-ending">True Ending</Link> count.</p>
+                </div>
+              </li>
+              <li>
+                <span>04</span>
+                <div>
+                  <h3>Back up existing worlds &amp; launch on v1.6.0</h3>
+                  <p>Have the receiving friend back up their own <code>save_games</code> folder first, drop the two shared files in, launch Big Walk on version <code>1.6.0</code>, set a Session Password, and share the new alphanumeric Join Code. Groups that rotate PC hosts every session also use third-party PC utilities such as <em>SaveSync</em> (community tool, not affiliated with House House) to automate file handoffs.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section className="guide-section" aria-labelledby="how-long-to-beat">
+            <h2 id="how-long-to-beat">How Long to Beat Big Walk (Multi-Session Pacing)</h2>
+            <p>
+              House House built Big Walk as a multi-evening hangout rather than a single-sitting sprint. Use these player playtime benchmarks to schedule sessions around your core host group:
+            </p>
+            <div className="route-recovery__table-wrap">
+              <table className="guide-table">
+                <thead>
+                  <tr>
+                    <th>Run Style</th>
+                    <th>Typical Playtime</th>
+                    <th>What Your Group Covers</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th scope="row">Main Story Walk (Big Goodbye)</th>
+                    <td>12–15 hours</td>
+                    <td>Opening <Link href="/walkthrough/crosswalk">Crosswalk</Link>, major colour towers, <Link href="/walkthrough/black-tower">Black Tower</Link>, the Wall, and the <Link href="/puzzles/black-sphere">Black Sphere</Link> credits.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">Main Route + Extra Island Puzzles</th>
+                    <td>14–16 hours</td>
+                    <td>All four transport networks, <Link href="/items">wearable gear &amp; walkie-talkies</Link>, <Link href="/walkthrough/radio-channels">7 radio channels</Link>, and skipped standard puzzles.</td>
+                  </tr>
+                  <tr>
+                    <th scope="row">100% Completionist (Big Game &amp; Platinum)</th>
+                    <td>18–22 hours</td>
+                    <td>All <Link href="/puzzles/purple-challenges">7 post-game Purple Challenges</Link>, 15-slot White Key completion structure, and all <Link href="/achievements">13 PS5 trophies / 12 Steam achievements</Link>.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </section>
 
           <section className="guide-section" aria-labelledby="troubleshooting">
@@ -242,6 +327,7 @@ export default function MultiplayerPage() {
             <h2 id="multiplayer-related">Related guides</h2>
             <ul>
               <li><Link href="/beginner-guide">Beginner guide: host setup &amp; world size</Link></li>
+              <li><Link href="/items">All items, wearable belts, backpacks &amp; walkie-talkie locations</Link></li>
               <li><Link href="/walkthrough/crosswalk">Crosswalk opening route</Link></li>
               <li><Link href="/walkthrough">Walkthrough route center: Red, Blue, Green &amp; Yellow Towers</Link></li>
               <li><Link href="/map">Interactive island map &amp; landmark checklist</Link></li>
