@@ -267,7 +267,7 @@ export default function ItemsPage() {
                 <tbody>
                   <tr>
                     <th scope="row">Handheld item vanished entering a building</th>
-                    <td>Check outside the revolving turnstile entrance. Turnstile puzzle houses automatically strip carried gear so rooms must be solved through windows, internal displays, and callouts.</td>
+                    <td>Check outside the revolving turnstile entrance. Turnstile puzzle buildings (such as <Link href="/puzzles/turnstile-pattern-house">Turnstile Pattern House</Link>) automatically strip carried handheld gear so rooms must be solved via Belt-clipped radios, windows, and callouts.</td>
                   </tr>
                   <tr>
                     <th scope="row">A drawn peg, sign, or gourd wedged under a deck or rock</th>
@@ -304,6 +304,8 @@ export default function ItemsPage() {
               <li><Link href="/puzzles/peg-puzzle">Forget-Me-Not Peg Puzzle: cross-island clue carrying strategy</Link></li>
               <li><Link href="/walkthrough/red-tower-map-room">Red Tower Map Room: unlock the Portable Map &amp; Compass</Link></li>
               <li><Link href="/walkthrough/radio-channels">All 7 Radio Channels: handheld music radio frequencies</Link></li>
+              <li><Link href="/puzzles/turnstile-pattern-house">Turnstile Pattern House: park handheld tools &amp; solve the symbol relay</Link></li>
+              <li><Link href="/walkthrough/secret-room-big-makeover">Secret Room (Rave Room) &amp; Big Makeover: underground tunnel salon route</Link></li>
               <li><Link href="/achievements">Trophy &amp; Achievement Guide: Big Pack, Big Help &amp; Platinum roadmap</Link></li>
               <li><Link href="/multiplayer#save-file-transfer">Multiplayer &amp; Save Transfer: continue without the original PC host</Link></li>
             </ul>

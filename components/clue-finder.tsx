@@ -22,6 +22,8 @@ const quickChips = [
   { label: '4166 / 1466', query: '4166' },
   { label: 'Station 6', query: 'station 6' },
   { label: 'Walkie-Talkies & Belt', query: 'walkie talkie' },
+  { label: 'Big Makeover / Rave Room', query: 'rave room' },
+  { label: 'Turnstile House', query: 'turnstile' },
   { label: 'Transfer Host Save', query: 'transfer save' },
 ];
 

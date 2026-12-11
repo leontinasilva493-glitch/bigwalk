@@ -134,14 +134,14 @@ test('emerging GSC query aliases, v1.6.0 official patch facts, and FAQPage JSON-
   ]);
   assert.match(guidesComponent, /href="#peg-locations-heading"/);
   assert.match(guidesComponent, /href="#faq-heading"/);
-  assert.match(achievementsPage, /const lastChecked = '2026-12-09';/);
+  assert.match(achievementsPage, /const lastChecked = '2026-12-11';/);
   assert.match(achievementsPage, /'@type':\s*'FAQPage'/);
   assert.match(contactPage, /v1\.6\.0/);
   assert.match(llmsRoute, /Official Game Facts, Pricing & 2026 Awards Snapshot/);
   assert.match(llmsRoute, /Golden Joystick Awards 2026/);
 
-  // Total indexable guides count unchanged (no thin page inflation)
-  assert.equal(guides.filter((entry) => entry.indexable).length, 15);
+  // Total indexable guides count (15 core + 2 Batch 2 approved demand guides)
+  assert.equal(guides.filter((entry) => entry.indexable).length, 17);
 });
 
 test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle contextual links, fresh lastmod, and non-HTML X-Robots-Tag', async () => {
@@ -154,9 +154,9 @@ test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle context
     sourceFor('app/map/page.tsx'),
   ]);
 
-  // 1. All 24 sitemap entries carry December 2026 revised lastmod (zero stale 2026-08 dates)
+  // 1. All 26 sitemap entries carry December 2026 revised lastmod (zero stale 2026-08 dates)
   const sitemapEntries = buildSitemapEntries({ guides, siteSections });
-  assert.equal(sitemapEntries.length, 24);
+  assert.equal(sitemapEntries.length, 26);
   for (const entry of sitemapEntries) {
     assert.match(entry.lastModified, /^2026-12-/, `expected December 2026 lastModified on ${entry.path}, got ${entry.lastModified}`);
   }
@@ -165,8 +165,8 @@ test('A-Class indexing & crawl-flow boost: SSR map directory, peg-puzzle context
   assert.match(nextConfig, /X-Robots-Tag/);
   assert.match(nextConfig, /\/manifest\.webmanifest/);
 
-  // 3. Map page exposes SSR landmark directory covering all 23 points + hub links
-  assert.equal(mapPoints.length, 23);
+  // 3. Map page exposes SSR landmark directory covering all 25 points + hub links
+  assert.equal(mapPoints.length, 25);
   assert.match(mapPage, /id="island-directory-heading"/);
   assert.match(mapPage, /href="\/puzzles\/purple-challenges"/);
 
@@ -212,4 +212,36 @@ test('Batch 1 expansion: /items hub and /multiplayer PC/Mac save transfer + play
   assert.match(achievementsPage, /Big Help[\s\S]*related:\s*'\/items'/);
   assert.match(clueFinder, /Walkie-Talkies & Belt/);
   assert.match(clueFinder, /Transfer Host Save/);
+});
+
+test('Batch 2 expansion: /walkthrough/secret-room-big-makeover and /puzzles/turnstile-pattern-house pass all SEO contracts', async () => {
+  const makeover = guideBySlug('walkthrough/secret-room-big-makeover');
+  const turnstile = guideBySlug('puzzles/turnstile-pattern-house');
+  const [achievementsPage, homePage, itemsPage, clueFinder] = await Promise.all([
+    sourceFor('app/achievements/page.tsx'),
+    sourceFor('app/page.tsx'),
+    sourceFor('app/items/page.tsx'),
+    sourceFor('components/clue-finder.tsx'),
+  ]);
+
+  assert.ok(makeover && makeover.indexable);
+  assert.equal(makeover.kind, 'walkthrough');
+  assert.ok(makeover.description.length <= 155);
+  assert.ok(makeover.aliases.includes('big shiny'));
+  assert.ok(makeover.aliases.includes('big walk rave room'));
+  assert.ok(makeover.faqs.length >= 4);
+
+  assert.ok(turnstile && turnstile.indexable);
+  assert.equal(turnstile.kind, 'puzzle');
+  assert.ok(turnstile.description.length <= 155);
+  assert.ok(turnstile.aliases.includes('turnstile house'));
+  assert.ok(turnstile.faqs.length >= 4);
+
+  assert.match(achievementsPage, /Big Makeover[\s\S]*related:\s*'\/walkthrough\/secret-room-big-makeover'/);
+  assert.match(homePage, /href="\/walkthrough\/secret-room-big-makeover"/);
+  assert.match(homePage, /href="\/puzzles\/turnstile-pattern-house"/);
+  assert.match(itemsPage, /href="\/puzzles\/turnstile-pattern-house"/);
+  assert.match(itemsPage, /href="\/walkthrough\/secret-room-big-makeover"/);
+  assert.match(clueFinder, /Big Makeover \/ Rave Room/);
+  assert.match(clueFinder, /Turnstile House/);
 });

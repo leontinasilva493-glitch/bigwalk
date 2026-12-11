@@ -27,7 +27,7 @@ export default function MapPage() {
     name: title,
     description,
     url,
-    dateModified: '2026-12-10',
+    dateModified: '2026-12-11',
     mainEntity: {
       '@type': 'ItemList',
       numberOfItems: mapPoints.length,

@@ -137,9 +137,9 @@ test('homepage counts are derived from the current catalogue and featured links 
   const featuredGuides = homepageFeaturedGuideSlugs.map((slug) => guides.find((guide) => guide.slug === slug));
 
   assert.deepEqual(stats, {
-    puzzleEntries: 7,
-    walkthroughEntries: 8,
-    visualEntries: 7,
+    puzzleEntries: 8,
+    walkthroughEntries: 9,
+    visualEntries: 8,
     achievements: 13,
   });
   assert.equal(homepageFeaturedGuideSlugs.length, 5);
